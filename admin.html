@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | ArtVision Gallery</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .admin-panel {
+      background: var(--surface-color);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+      margin: 2rem 0;
+      border: 1px solid var(--border-color);
+    }
+    .image-preview {
+      max-width: 120px;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+    }
+    .gallery-preview {
+      border: 2px dashed var(--border-color);
+      padding: 1.5rem;
+      border-radius: 15px;
+      margin-top: 2rem;
+      background: rgba(0,0,0,0.02);
+    }
+    .password-strength-container {
+      margin-top: 0.5rem;
+    }
+    .password-strength {
+      height: 6px;
+      border-radius: 3px;
+      margin: 5px 0;
+      transition: all 0.3s ease;
+      background: #e9ecef;
+    }
+    .password-weak { 
+      background: linear-gradient(90deg, #ef484c 25%, #e9ecef 25%); 
+    }
+    .password-medium { 
+      background: linear-gradient(90deg, #f39c12 50%, #e9ecef 50%); 
+    }
+    .password-strong { 
+      background: linear-gradient(90deg, #27ae60 75%, #e9ecef 25%); 
+    }
+    .password-very-strong { 
+      background: #27ae60; 
+    }
+    .password-feedback {
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .auth-form {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo">ArtVision Gallery</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="exhibitions.html">Exhibitions</a>
+        <a href="contacts.html">Contacts</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+    <div class="theme-toggle-container">
+      <button class="btn theme-toggle" id="themeToggle">
+        <span class="theme-indicator">🌓</span>
+        <span class="theme-text">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="text-center mb-4">Admin Panel</h2>
+
+    <!-- Authentication Section -->
+    <div class="auth-section">
+      <div class="admin-panel">
+        <!-- Login Form -->
+        <div id="loginForm">
+          <h4 class="text-center mb-4">Admin Login</h4>
+          <div class="auth-form">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+            </div>
+            <button id="loginBtn" class="btn btn-primary w-100 mb-3">Login</button>
+            <div class="text-center">
+              <a href="#" id="showRegister" class="text-muted">Don't have an account? Register</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerForm" style="display: none;">
+          <h4 class="text-center mb-4">Create Admin Account</h4>
+          <div class="auth-form">
+            <div class="mb-3">
+              <label for="regName" class="form-label">Full Name</label>
+              <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label">Email</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="mb-3">
+              <label for="regPassword" class="form-label">Password (min 8 characters)</label>
+              <input type="password" id="regPassword" class="form-control" placeholder="Create a password" required minlength="8">
+              <div class="password-strength-container">
+                <div id="passwordStrength" class="password-strength"></div>
+                <small id="passwordStrengthText" class="password-feedback"></small>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" id="regConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+              <small id="passwordMatchText" class="form-text"></small>
+            </div>
+            <button id="registerBtn" class="btn btn-success w-100 mb-3">Register</button>
+            <div class="text-center">
+              <a href="#" id="showLogin" class="text-muted">Already have an account? Login</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="authMessages" class="mt-3"></div>
+      </div>
+    </div>
+
+    <!-- Admin Section (shown after login) -->
+    <div class="admin-section" style="display: none;">
+      <div class="admin-panel">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="mb-0">Gallery Management</h4>
+          <div class="d-flex align-items-center gap-3">
+            <span class="user-info text-muted"></span>
+            <button id="logoutBtn" class="btn btn-outline-secondary btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <!-- Add Image Form -->
+        <form id="addImageForm" class="mb-4">
+          <h5 class="mb-3">Add New Image to Gallery</h5>
+          <div class="row g-3">
+            <div class="col-md-5">
+              <label class="form-label">Image URL</label>
+              <input type="url" id="imageUrl" class="form-control" placeholder="https://example.com/image.jpg" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Category</label>
+              <select id="imageCategory" class="form-control" required>
+                <option value="painting">Painting</option>
+                <option value="sculpture">Sculpture</option>
+                <option value="digital">Digital</option>
+                <option value="photography">Photography</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Title</label>
+              <input type="text" id="imageTitle" class="form-control" placeholder="Artwork title" required>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+              <button type="submit" class="btn btn-primary w-100">Add</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Preview -->
+        <div id="imagePreview" class="text-center mb-3" style="display: none;">
+          <img id="previewImg" src="" class="image-preview mb-2">
+          <p id="previewText" class="small text-muted"></p>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Current Images -->
+        <h5 class="mb-3">Current Gallery Images</h5>
+        <div id="currentImages" class="gallery-preview">
+          <p class="text-muted text-center">No images added yet. Add your first image above.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center p-4">
+    <div class="mb-3">
+      <button class="btn theme-toggle" id="themeToggle">
+        <span class="theme-indicator">🌓</span>
+        <span class="theme-text">Dark Mode</span>
+      </button>
+    </div>
+    &copy; 2025 ArtVision Gallery. All rights reserved.
+  </footer>
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/gallery-manager.js"></script>
+</body>
+</html>
